@@ -1,0 +1,26 @@
+{
+  "name": "세종이도 · 리드인 학원 안내",
+  "short_name": "세종이도·리드인",
+  "description": "구리·수택동 세종이도국어학원(국어)과 리드인장자호수점(독서·한국사) 안내 페이지",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#14243B",
+  "background_color": "#14243B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
