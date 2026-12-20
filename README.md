@@ -7,7 +7,7 @@
   - 국어 탭: https://gangyusim-sudo.github.io/sejongido/#korean
   - 독서 탭: https://gangyusim-sudo.github.io/sejongido/#reading
 - 구성: 단일 파일 `index.html` (CSS·SVG 아이콘·전환 스크립트 인라인, 외부 이미지 없음)
-- 앱 아이콘·매니페스트: `manifest.json`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`(180×180) — 휴대폰 홈 화면에 추가하면 딥 네이비·골드 `世` 아이콘과 `세종이도·리드인` 이름으로 standalone 실행
+- 앱 아이콘·매니페스트: `manifest.json`, `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`(180×180), `favicon-32.png` — 휴대폰 홈 화면에 추가하면 한지(아이보리) 바탕에 붉은 낙관 `세 / 종 / 祹` 아이콘과 `세종이도·리드인` 이름으로 standalone 실행
 - 배포: GitHub Pages (`main` 브랜치, `/` 루트)
 
 ## 페이지 구성
@@ -78,4 +78,4 @@
 - 글꼴: 제목 `Noto Serif KR`(세리프), 본문 `Pretendard Variable` (CDN 로드, 시스템 글꼴 폴백)
 - 모바일 우선 반응형, 키보드 접근성(스킵 링크·포커스 표시, 탭 좌우 방향키 전환) 및 `prefers-reduced-motion` 대응
 - 외부 이미지·스크립트 없음(폰트 CDN 제외), 인라인 SVG 아이콘 사용
-- 앱 아이콘: 512×512 원본을 Pillow로 제작(딥 네이비 그라데이션 + 골드 프레임 + 금색 엠블럼 `世` + `국어 · 독서`) 후 192×192·180×180로 축소
+- 앱 아이콘: 학원 낙관 이미지(붉은 도장에 흰 글씨 `세 / 종 / 祹`)를 기반으로 1024×1024 마스터를 제작(아이보리 한지 질감 바탕 + 골드 라운드 헤어라인 프레임 + 중앙에 낙관) 후 512×512·192×192·180×180·32×32로 축소(2026-12-20 교체)
