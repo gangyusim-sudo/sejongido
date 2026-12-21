@@ -1075,6 +1075,259 @@
     .info-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
     .info-list li .ico { width: 17px; height: 17px; color: var(--gold-ink); margin-top: 3px; stroke-width: 2.4; }
     .panel:focus { outline: none; }
+
+    /* ---------- Notice (리드인 휴무일·겨울방학 독서 시간표) ---------- */
+    .notice { background: var(--ivory); padding-block: 44px 0; }
+    .notice-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      position: relative;
+    }
+    .notice-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #B3262E 0%, #D4AF37 42%, #E6C96B 100%);
+      z-index: 1;
+    }
+    .notice-head {
+      background: linear-gradient(160deg, #162A46 0%, #14243B 60%, #0E1B2E 100%);
+      color: #fff;
+      padding: 32px 24px 26px;
+      display: grid;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .notice-head::after {
+      content: "";
+      position: absolute;
+      right: -70px; top: -70px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,.22), transparent 70%);
+      pointer-events: none;
+    }
+    .notice-head > * { position: relative; z-index: 1; }
+    @media (min-width: 820px) {
+      .notice-head {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 28px;
+        padding: 36px 36px 32px;
+      }
+    }
+    .notice-head .kicker { color: var(--gold-light); margin-bottom: 8px; }
+    .notice-head .kicker::before { background: var(--gold); }
+    .notice-branch {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .74);
+      letter-spacing: 0.01em;
+    }
+    .notice-head .section-title {
+      color: #fff;
+      font-size: clamp(26px, 4.4vw, 38px);
+      margin: 0 0 10px;
+    }
+    .notice-lead {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, .84);
+    }
+    .notice-dates {
+      background: linear-gradient(160deg, #B3262E 0%, #8E1C24 100%);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(142, 28, 36, .32);
+    }
+    .notice-dates-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #FFE9B8;
+    }
+    .notice-dates-label .ico { width: 16px; height: 16px; }
+    .notice-date-range {
+      display: block;
+      margin: 6px 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(19px, 3vw, 25px);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      text-wrap: balance;
+    }
+    .notice-reopen {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.3;
+      padding: 9px 16px;
+      border-radius: 999px;
+    }
+    .notice-body {
+      padding: 24px 22px 28px;
+      display: grid;
+      gap: 24px;
+    }
+    @media (min-width: 900px) {
+      .notice-body {
+        grid-template-columns: 1.06fr 0.94fr;
+        align-items: start;
+        gap: 32px;
+        padding: 32px 36px 36px;
+      }
+    }
+    .notice-content { min-width: 0; }
+    .notice-subtitle {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 9px;
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(19px, 2.8vw, 22px);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+    }
+    .notice-subtitle .ico { width: 21px; height: 21px; color: var(--gold-ink); }
+    .notice-days {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--navy);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 4px 11px;
+      line-height: 1.3;
+    }
+    .notice-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+    .notice-table caption {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .notice-table th, .notice-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      text-align: left;
+    }
+    .notice-table tr:last-child th, .notice-table tr:last-child td { border-bottom: 0; }
+    .notice-table th {
+      width: 46%;
+      background: #FBF8F0;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .notice-table td {
+      color: var(--ink);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .notice-table tr.is-break th, .notice-table tr.is-break td { background: #F6F1E4; }
+    .notice-muted { font-size: 13px; font-weight: 500; color: var(--muted); }
+    @media (max-width: 420px) {
+      .notice-table th, .notice-table td { padding: 11px 12px; font-size: 14px; }
+      .notice-table th { width: 44%; }
+    }
+    .notice-holiday {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 11px 14px;
+      background: #FFF4D6;
+      border: 1px solid #F1DFAE;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--navy);
+    }
+    .notice-holiday .ico { width: 18px; height: 18px; color: #B3262E; }
+    .notice-holiday strong { color: #B3262E; font-weight: 700; }
+    .notice-apply {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .notice-apply li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .notice-apply .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--gold-ink); stroke-width: 2.6; }
+    .notice-apply strong {
+      color: var(--navy);
+      font-weight: 700;
+      background: linear-gradient(transparent 62%, var(--gold-pale) 62%);
+      padding: 0 2px;
+    }
+    .notice-close {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(17px, 2.6vw, 19px);
+      line-height: 1.5;
+      color: var(--navy);
+    }
+    .notice-poster { margin: 0; }
+    .notice-poster a {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      background: #fff;
+    }
+    .notice-poster img { width: 100%; max-width: 100%; height: auto; }
+    .notice-poster figcaption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -1104,9 +1357,9 @@
       <span class="only-korean"><strong>2027 겨울방학 국어 특강</strong> · 1월 2일(토) 개강 · 예비중3~고3</span>
       <span class="dot only-korean" aria-hidden="true">·</span>
       <a class="only-korean" href="#winter">시간표 보기 →</a>
-      <span class="only-reading"><strong>2027 겨울방학 독서특강</strong> · 1월 4일(월) 개강 · 초등~중학</span>
+      <span class="only-reading"><strong>리드인 휴무일 안내</strong> · 12월 29일(화) ~ 1월 3일(일) 휴무 · 1월 4일(월) 재개원</span>
       <span class="dot only-reading" aria-hidden="true">·</span>
-      <a class="only-reading" href="#r-winter">특강 보기 →</a>
+      <a class="only-reading" href="#r-notice">공지 보기 →</a>
     </div>
   </div>
 
@@ -1606,6 +1859,84 @@
               </a>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- ================= NOTICE (휴무일·겨울방학 독서 시간표) ================= -->
+      <section class="section notice" id="r-notice" aria-labelledby="r-notice-title">
+        <div class="wrap">
+          <article class="notice-card">
+            <div class="notice-head">
+              <div class="notice-head-copy">
+                <p class="kicker">NOTICE · 공지사항</p>
+                <p class="notice-branch">리드인 장자호수점</p>
+                <h2 class="section-title" id="r-notice-title">리드인 휴무일 안내</h2>
+                <p class="notice-lead">위 기간에는 모든 수업을 쉽니다. 등원 일정에 착오 없으시길 바랍니다.</p>
+              </div>
+              <div class="notice-dates">
+                <span class="notice-dates-label">
+                  <svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>
+                  휴무 기간
+                </span>
+                <strong class="notice-date-range">12월 29일(화) ~ 1월 3일(일)</strong>
+                <span class="notice-reopen">1월 4일(월)에 만나요!</span>
+              </div>
+            </div>
+
+            <div class="notice-body">
+              <div class="notice-content">
+                <h3 class="notice-subtitle">
+                  <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+                  겨울방학 독서 시간표
+                  <span class="notice-days">월 ~ 금</span>
+                </h3>
+                <table class="notice-table">
+                  <caption>겨울방학 독서 시간표 (월 ~ 금)</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">오전 독서반</th>
+                      <td>9시 ~ 12시</td>
+                    </tr>
+                    <tr class="is-break">
+                      <th scope="row">브레이크타임</th>
+                      <td>12시 ~ 2시 <span class="notice-muted">(휴식 시간)</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">오후 독서반</th>
+                      <td>2시 ~ 6시</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="notice-holiday">
+                  <svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>
+                  <span>방학에는 <strong>토요일은 쉽니다.</strong></span>
+                </p>
+
+                <h3 class="notice-subtitle">
+                  <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+                  1월 독서 시간 신청 안내
+                </h3>
+                <ul class="notice-apply">
+                  <li>
+                    <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+                    <span>겨울방학 중 등원 시간이 결정되셨다면 <strong>미리 신청</strong>해 주세요.</span>
+                  </li>
+                  <li>
+                    <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+                    <span>1월 4일부터 <strong>원활하게 수업을 진행</strong>할 수 있도록 협조 부탁드립니다.</span>
+                  </li>
+                </ul>
+                <p class="notice-close">따뜻하고 행복한 연말 보내세요.</p>
+              </div>
+
+              <figure class="notice-poster">
+                <a href="readin-winter-notice.jpg" target="_blank" rel="noopener noreferrer" aria-label="리드인 휴무일 안내 포스터 크게 보기">
+                  <img src="readin-winter-notice.jpg" alt="리드인 장자호수점 리드인 휴무일 안내 포스터. 휴무 기간 12월 29일(화) ~ 1월 3일(일), 1월 4일(월)에 만나요, 겨울방학 독서 시간표, 1월 독서 시간 신청 안내." width="1086" height="1448" loading="lazy" decoding="async">
+                </a>
+                <figcaption>포스터를 누르면 원본 크기로 볼 수 있습니다.</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
       </section>
 
